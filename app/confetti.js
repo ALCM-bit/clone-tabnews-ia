@@ -1,46 +1,82 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 
 // O confete é só decorativo: carrega a biblioteca em um chunk separado,
 // depois da hidratação, para não pesar no bundle inicial da página.
 const ReactConfetti = dynamic(() => import("react-confetti"), { ssr: false });
 
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+
+function subscribeToReducedMotion(callback) {
+  const mediaQuery = window.matchMedia(REDUCED_MOTION_QUERY);
+  mediaQuery.addEventListener("change", callback);
+  return () => mediaQuery.removeEventListener("change", callback);
+}
+
+function getPrefersReducedMotion() {
+  return window.matchMedia(REDUCED_MOTION_QUERY).matches;
+}
+
+// No servidor não há preferência para consultar: não renderiza o confete.
+function getServerPrefersReducedMotion() {
+  return true;
+}
+
+function subscribeToResize(callback) {
+  window.addEventListener("resize", callback);
+  return () => window.removeEventListener("resize", callback);
+}
+
+function getWindowWidth() {
+  return window.innerWidth;
+}
+
+function getWindowHeight() {
+  return window.innerHeight;
+}
+
+function getServerWindowSize() {
+  return null;
+}
+
 export default function Confetti() {
-  const [size, setSize] = useState(null);
   const [done, setDone] = useState(false);
+  // Respeita quem prefere menos animação (e poupa CPU/bateria).
+  const prefersReducedMotion = useSyncExternalStore(
+    subscribeToReducedMotion,
+    getPrefersReducedMotion,
+    getServerPrefersReducedMotion,
+  );
 
-  useEffect(() => {
-    // Respeita quem prefere menos animação (e poupa CPU/bateria).
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setDone(true);
-    }
-  }, []);
+  // Ao terminar a animação, desmonta o canvas (e o listener de resize).
+  if (done || prefersReducedMotion) return null;
 
-  useEffect(() => {
-    // Quando a animação termina, o cleanup abaixo remove o listener.
-    if (done) return;
+  return <ConfettiCanvas onComplete={() => setDone(true)} />;
+}
 
-    function updateSize() {
-      setSize({ width: window.innerWidth, height: window.innerHeight });
-    }
+function ConfettiCanvas({ onComplete }) {
+  const width = useSyncExternalStore(
+    subscribeToResize,
+    getWindowWidth,
+    getServerWindowSize,
+  );
+  const height = useSyncExternalStore(
+    subscribeToResize,
+    getWindowHeight,
+    getServerWindowSize,
+  );
 
-    updateSize();
-    window.addEventListener("resize", updateSize);
-    return () => window.removeEventListener("resize", updateSize);
-  }, [done]);
-
-  // Ao terminar a animação, desmonta o canvas.
-  if (done || !size) return null;
+  if (width === null || height === null) return null;
 
   return (
     <ReactConfetti
-      width={size.width}
-      height={size.height}
+      width={width}
+      height={height}
       recycle={false}
       numberOfPieces={400}
-      onConfettiComplete={() => setDone(true)}
+      onConfettiComplete={onComplete}
       style={{ position: "fixed", inset: 0, pointerEvents: "none" }}
     />
   );

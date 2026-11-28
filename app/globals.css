@@ -16,9 +16,9 @@
   --button-primary-borderColor: #ffffff26;
   --button-primary-fgColor: #ffffff;
 
-  --fontStack-system: -apple-system, BlinkMacSystemFont, "Segoe UI",
-    "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji",
-    "Segoe UI Emoji";
+  --fontStack-system:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica,
+    Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
 }
 
 body {
