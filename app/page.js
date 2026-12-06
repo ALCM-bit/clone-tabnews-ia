@@ -1,6 +1,6 @@
 import Confetti from "./confetti";
 
-const TABNEWS_URL = "https://www.tabnews.com.br";
+const TABNEWS_URL = 'https://www.tabnews.com.br';
 
 async function getTotalContents() {
   try {
@@ -33,7 +33,7 @@ export default async function Home() {
   return (
     <main>
       <Confetti />
-      <h1>Em construção</h1>
+      <h1>Em "construção"</h1>
       <p className="description">
         Estamos neste exato momento reconstruindo o TabNews, um lugar na
         internet para quem trabalha com tecnologia e precisa consumir conteúdos
