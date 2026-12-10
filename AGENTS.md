@@ -21,6 +21,8 @@ npm run dev    # servidor de desenvolvimento (next dev)
 npm run build  # build de produção (next build)
 npm run start  # servidor de produção (next start)
 
+npm test       # faz o build, sobe o servidor, roda os testes (Vitest) e desliga o servidor
+
 npm run lint          # verifica o código com ESLint
 npm run lint:fix      # corrige automaticamente o que o ESLint conseguir
 npm run format        # formata os arquivos com Prettier
