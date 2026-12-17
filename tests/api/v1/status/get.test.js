@@ -22,8 +22,3 @@ test("GET /api/v1/status retorna o status do servidor e do banco", async () => {
     1,
   );
 });
-
-// ERRO PROPOSITAL: teste sem expect, deve ser barrado pelo ESLint.
-test("GET /api/v1/status responde", async () => {
-  await fetch(`${baseUrl}/api/v1/status`);
-});

@@ -15,14 +15,13 @@ export async function GET() {
         WHERE datname = current_database()
       ) AS opened_connections;
   `);
-  const { max_connections, opened_connections } = result.rows[0];
+  const { version, max_connections, opened_connections } = result.rows[0];
 
   return Response.json({
     updated_at: updatedAt,
     dependencies: {
       database: {
-        // ERRO PROPOSITAL: versão errada, o banco é o Postgres 19.0.
-        version: "18.0",
+        version,
         max_connections,
         opened_connections,
       },
