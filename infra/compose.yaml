@@ -1,0 +1,19 @@
+services:
+  database:
+    container_name: "postgres-dev"
+    image: "postgres:19.0-alpine"
+    env_file:
+      - ../.env.development
+    ports:
+      - "5432:5432"
+    # Checa via TCP: durante a inicialização o Postgres sobe um servidor
+    # temporário só no socket Unix, que não deve contar como pronto.
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready --host localhost --username $$POSTGRES_USER --dbname $$POSTGRES_DB",
+        ]
+      interval: 1s
+      timeout: 5s
+      retries: 30
