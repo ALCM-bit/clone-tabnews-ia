@@ -21,13 +21,28 @@ npm run dev    # servidor de desenvolvimento (next dev)
 npm run build  # build de produção (next build)
 npm run start  # servidor de produção (next start)
 
-npm test       # faz o build, sobe o servidor, roda os testes (Vitest) e desliga o servidor
+npm test       # sobe o banco, faz o build, sobe o servidor, roda os testes (Vitest) e desliga o servidor
+
+npm run services:up    # sobe o Postgres local (Docker) e espera ficar pronto
+npm run services:stop  # para o Postgres local
+npm run services:down  # remove o container do Postgres local (apaga os dados)
 
 npm run lint          # verifica o código com ESLint
 npm run lint:fix      # corrige automaticamente o que o ESLint conseguir
 npm run format        # formata os arquivos com Prettier
 npm run format:check  # verifica a formatação sem alterar arquivos
 ```
+
+## Banco de dados
+
+- **PostgreSQL** rodando no Docker, definido em `infra/compose.yaml`.
+- As credenciais do banco local ficam em `.env.development`.
+- O acesso ao banco passa por `infra/database.js`.
+
+## Testes
+
+- **Toda rota precisa de um teste E2E** que acessa o servidor e o banco de verdade: o teste faz requisições HTTP ao servidor do Next.js iniciado em `tests/global-setup.js`, que por sua vez consulta o Postgres real. Não use mocks do banco nem do servidor.
+- Os testes de cada rota ficam em `tests/` espelhando o caminho da rota, com um arquivo por método HTTP (ex.: `GET /api/v1/status` → `tests/api/v1/status/get.test.js`).
 
 <!-- BEGIN:nextjs-agent-rules -->
 

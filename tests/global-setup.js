@@ -11,6 +11,11 @@ const STARTUP_TIMEOUT = 30_000;
 const nextBin = createRequire(import.meta.url).resolve("next/dist/bin/next");
 
 export default async function setup(project) {
+  // O servidor roda em modo produção, em que o Next não lê o .env.development.
+  // Carrega aqui as credenciais do banco local; o processo do servidor as
+  // herda, e variáveis de ambiente têm prioridade sobre os arquivos .env.
+  process.loadEnvFile(".env.development");
+
   // Uma porta livre evita conflito com um `npm run dev` aberto na 3000.
   const port = await getFreePort();
   const baseUrl = `http://127.0.0.1:${port}`;
