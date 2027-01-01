@@ -52,7 +52,7 @@ Toda mudança segue o [GitHub Flow](https://docs.github.com/pt/get-started/using
 2. **Crie uma branch** com nome descritivo: `git switch -c <tipo>/<descricao>` (ex.: `docs/github-flow`).
 3. **Faça os commits e o push** da branch: `git push -u origin <branch>`.
 4. **Abra um pull request** para a `main` e espere os checks do CI passarem.
-5. **Faça o merge** do pull request com merge commit: `gh pr merge --merge`.
+5. **Não faça o merge por conta própria**: com os checks passando, avise que o pull request está pronto e pare. O merge é feito pelo usuário, ou pelo agente somente quando o usuário pedir ou aprovar explicitamente o merge daquele pull request. Nesse caso, use merge commit: `gh pr merge <numero> --merge`.
 6. **Apague a branch local e a remota** depois do merge:
 
    ```bash
