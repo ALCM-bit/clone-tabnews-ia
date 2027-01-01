@@ -46,6 +46,24 @@ npm run format:check  # verifica a formatação sem alterar arquivos
 
 <!-- BEGIN:nextjs-agent-rules -->
 
+## Fluxo de trabalho (GitHub Flow)
+
+Toda mudança segue o [GitHub Flow](https://docs.github.com/pt/get-started/using-github/github-flow). Nunca faça commit direto na `main`.
+
+1. **Parta sempre da `main` atualizada**: `git switch main && git pull --ff-only`.
+2. **Crie uma branch** com nome descritivo: `git switch -c <tipo>/<descricao>` (ex.: `docs/github-flow`).
+3. **Faça os commits e o push** da branch: `git push -u origin <branch>`.
+4. **Abra um pull request** para a `main` e espere os checks do CI passarem.
+5. **Faça o merge** do pull request com merge commit: `gh pr merge --merge`.
+6. **Apague a branch local e a remota** depois do merge:
+
+   ```bash
+   git switch main && git pull --ff-only
+   git branch -d <branch>
+   git push origin --delete <branch>
+   git fetch --prune
+   ```
+
 ## This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
