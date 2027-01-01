@@ -44,6 +44,24 @@ npm run format:check  # verifica a formatação sem alterar arquivos
 - **Toda rota precisa de um teste E2E** que acessa o servidor e o banco de verdade: o teste faz requisições HTTP ao servidor do Next.js iniciado em `tests/global-setup.js`, que por sua vez consulta o Postgres real. Não use mocks do banco nem do servidor.
 - Os testes de cada rota ficam em `tests/` espelhando o caminho da rota, com um arquivo por método HTTP (ex.: `GET /api/v1/status` → `tests/api/v1/status/get.test.js`).
 
+## Fluxo de trabalho (GitHub Flow)
+
+Toda mudança segue o [GitHub Flow](https://docs.github.com/pt/get-started/using-github/github-flow). Nunca faça commit direto na `main`.
+
+1. **Parta sempre da `main` atualizada**: `git switch main && git pull --ff-only`.
+2. **Crie uma branch** com nome descritivo: `git switch -c <tipo>/<descricao>` (ex.: `docs/github-flow`).
+3. **Faça os commits e o push** da branch: `git push -u origin <branch>`.
+4. **Abra um pull request** para a `main` e espere os checks do CI passarem.
+5. **Faça o merge** do pull request com merge commit: `gh pr merge --merge`.
+6. **Apague a branch local e a remota** depois do merge:
+
+   ```bash
+   git switch main && git pull --ff-only
+   git branch -d <branch>
+   git push origin --delete <branch>
+   git fetch --prune
+   ```
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
